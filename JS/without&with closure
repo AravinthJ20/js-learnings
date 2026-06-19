@@ -1,0 +1,14 @@
+//without closure
+for (var i = 1; i <= 3; i++) {
+  setTimeout(() => {
+    console.log(i);
+  }, 1000);
+}
+//using closure
+for (var i = 1; i <= 3; i++) {
+  ((x) => {
+    setTimeout(() => {
+      console.log(x);
+    }, 1000);
+  })(i);
+}

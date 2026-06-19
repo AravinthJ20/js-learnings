@@ -1,0 +1,89 @@
+// A callback is not inherently synchronous or asynchronous — it’s just a function passed to another function. Whether it runs sync or async depends on how it’s invoked.
+
+// 🧠 1. Synchronous callback (runs immediately)
+
+// Here the callback is executed before the function returns:
+
+// function process(data, callback) {
+//   console.log("Start");
+//   callback(data);
+//   console.log("End");
+// }
+
+// process(10, (x) => {
+//   console.log("Callback:", x);
+// });
+// Output:
+// Start
+// Callback: 10
+// End
+
+// 👉 Everything happens in order → synchronous
+
+// ⏳ 2. Asynchronous callback (runs later)
+
+// Here the callback runs after some async work finishes:
+
+// function process(callback) {
+//   console.log("Start");
+
+//   setTimeout(() => {
+//     callback("Done");
+//   }, 2000);
+
+//   console.log("End");
+// }
+
+// process((msg) => {
+//   console.log("Callback:", msg);
+// });
+// Output:
+// Start
+// End
+// Callback: Done   (after 2 seconds)
+
+// 👉 Callback runs later → asynchronous
+
+// 🚀 So how does callback help async operations?
+
+// Because JavaScript is single-threaded, it cannot “wait” (block) for slow tasks like:
+
+// API calls
+// database queries
+// file reading
+// timers
+
+// So instead of waiting, we say:
+
+// “When you finish, call this function.”
+
+// That function is the callback.
+
+// 🔥 Key idea
+// Without callbacks (blocking ❌)
+// Step 1 → wait 5 sec → Step 2 → Step 3
+// With callbacks (non-blocking ✅)
+// Step 1 → start task → continue Step 2, Step 3
+//               ↓
+//         callback runs later
+// 🧩 Real-world example (API)
+// fetch("/api/data")
+//   .then(response => response.json())
+//   .then(data => {
+//     console.log(data);
+//   });
+// then() is a callback
+// It runs after network response arrives
+// Program does NOT freeze
+// 💡 Simple analogy
+// Synchronous callback → “Do this now”
+// Asynchronous callback → “Call me when done”
+// 🧠 Final understanding
+
+// ✔ Callback = mechanism
+// ✔ Async = behavior
+// ✔ Not all callbacks are async
+// ✔ Async callbacks are what enable non-blocking code in JS
+
+// If you want, I can also explain:
+// 👉 callback vs promise vs async/await (this clears 90% confusion)
